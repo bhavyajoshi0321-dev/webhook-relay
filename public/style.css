@@ -1,0 +1,52 @@
+:root{color-scheme:dark;--bg:#151716;--ink:#f6f3e8;--muted:#b9b9a9;--line:#53564b;--panel:#21241f;--acid:#eaff8c;--danger:#ffc0ab;--dark:#252919;font-family:system-ui,-apple-system,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);line-height:1.55}
+.shell{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.mast{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.mast span,.label,.subline{color:var(--muted)}
+.wordmark{color:var(--ink);text-decoration:none;font-weight:760}
+.label{font:700 .83rem/1.4 ui-monospace,monospace;letter-spacing:.075em;margin:0;text-transform:uppercase}
+.intro{display:grid;grid-template-columns:1.45fr 1fr;align-items:end;gap:clamp(22px,5vw,80px);padding-top:clamp(36px,7vw,78px)}
+h1{font:800 clamp(3rem,8.15vw,7rem)/.89 system-ui,sans-serif;letter-spacing:-.09em;margin:.16em 0 .22em}
+.lead{color:var(--muted);max-width:47ch;font-size:1.05rem;margin:0 0 21px}
+.buttons{display:flex;flex-wrap:wrap;gap:9px}
+button{font:750 .94rem/1.35 system-ui,sans-serif;min-height:44px;padding:.56rem .85rem;border-radius:4px;cursor:pointer;color:var(--ink);background:transparent;border:1px solid var(--line)}
+button:hover:enabled{border-color:var(--acid)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+button:disabled{cursor:not-allowed;color:#aaa99b;border-color:#747565;background:#252720}
+.primary:not(:disabled){color:#1a1b14;background:var(--acid);border-color:var(--acid)}
+.primary:hover:enabled{background:#f5ffc5}
+.secondary{background:#2a2e26}
+.quiet{border-color:transparent;padding-inline:7px;text-decoration:underline;text-underline-offset:4px}
+.console,.panel{border:1px solid var(--line);background:var(--panel);border-radius:8px;min-width:0}
+.console{padding:17px 20px}
+.receiver-state{color:var(--acid);font-weight:800;font-size:1.45rem}
+.receiver-state[data-mode=unavailable]{color:var(--danger)}
+.clock{border-top:1px solid var(--line);margin:12px 0;display:flex;align-items:end;justify-content:space-between;gap:8px;padding-top:12px}
+.clock strong,.clock span{display:block;font-family:ui-monospace,monospace}
+.clock strong{font-size:1.45rem}
+#next-label{font-size:.8rem;color:var(--muted);text-align:right}
+#next{width:100%}
+.notice{margin:22px 0 13px;padding:10px 15px;border-left:4px solid var(--acid);background:var(--dark);min-height:48px}
+.workspace{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
+.panel-head{padding:15px 18px 13px;display:flex;justify-content:space-between;gap:7px;align-items:start}
+.panel-head h2{font-size:clamp(1.25rem,3vw,2rem);line-height:1.16;margin:.15em 0;overflow-wrap:anywhere}
+#queue-count{font:700 .82rem/1 ui-monospace,monospace;color:var(--acid);vertical-align:middle}
+.queue,.attempts{list-style:none;margin:0;padding:0}
+.queue li,.attempts li{border-top:1px solid var(--line)}
+.queue button,.attempts li{display:flex;justify-content:space-between;gap:7px;align-items:center;text-align:left;padding:10px 15px;width:100%}
+.queue button{border:0;border-radius:0;color:var(--ink)}
+.queue button[aria-pressed=true]{background:#363c2d;box-shadow:inset 4px 0 var(--acid)}
+.queue button:hover{background:#363c2d}
+.queue small,.attempts small{display:block;color:var(--muted);font: .8rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+.status{color:var(--acid);font:700 .76rem/1.4 ui-monospace,monospace;text-align:right}
+.status.dead-letter{color:var(--danger)}
+.status.retrying{color:#ffe8a0}
+.empty,.subline{color:var(--muted);font-size:.94rem}
+.empty{padding:11px 16px}
+.subline{margin:.2em 0 0}
+.inspector-actions{padding:0 18px 14px}
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.93rem;margin:24px 0 28px;padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.foot p{margin:0}
+@media(max-width:680px){.intro,.workspace,.foot{grid-template-columns:1fr}.shell{width:calc(100% - 28px)}.intro{padding-top:31px}.mast{min-height:56px}.console{padding:15px}.foot{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

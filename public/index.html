@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive synthetic webhook retries, dead letters, and replay. No external deliveries.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer"><title>Webhook Relay | Dispatch Lab</title><link rel="stylesheet" href="./style.css">
+<script src="./ui.js" type="module"></script></head>
+<body>
+<header class="mast shell"><a href="./" class="wordmark">↳ Dispatch Lab</a><span>Synthetic sandbox</span></header>
+<main class="shell">
+<section class="intro"><div><p class="label">WEBHOOK RELAY</p><h1>Keep the event.<br>Try again.</h1><p class="lead">Run an outage drill, watch the queue retry, then bring the receiver back. Nothing is sent outside this browser.</p><div class="buttons"><button class="primary" id="drill" type="button">Run outage drill</button><button class="secondary" id="queue-event" type="button">Queue a sample event</button></div></div>
+<aside class="console" aria-label="Simulation control">
+<div class="label">RECEIVER SIMULATOR</div><div id="receiver-status" class="receiver-state">Healthy / 200</div><button id="receiver" class="quiet" type="button" aria-pressed="false">Put receiver offline</button>
+<div class="clock"><div><span class="label">VIRTUAL CLOCK</span><strong id="clock">+00:00</strong></div><span id="next-label">No pending attempts</span></div>
+<button id="next" class="primary" type="button" disabled>Run next attempt</button>
+</aside></section>
+<p id="notice" role="status" class="notice">Start with the outage drill, or queue an event and try a successful delivery.</p>
+<section class="workspace" aria-label="Delivery workspace">
+<div class="panel"><div class="panel-head"><div><p class="label">01 / QUEUE</p><h2>Events <span id="queue-count">0</span></h2></div><button id="reset" class="quiet" type="button">Reset lab</button></div>
+<ul id="queue" class="queue"></ul>
+</div>
+<div class="panel inspector"><div class="panel-head"><div><p class="label">02 / INSPECTOR</p><h2 id="selected-title">Select an event</h2><p class="subline" id="selected-id">Delivery history appears here.</p></div></div>
+<div class="buttons inspector-actions"><button id="duplicate" class="secondary" type="button" disabled>Send duplicate</button><button id="replay" class="secondary" type="button" disabled>Replay dead letter</button></div>
+<ul id="attempts" class="attempts" aria-label="Attempt history"></ul></div>
+</section>
+<div class="foot"><p><strong>Retry schedule:</strong> after a 503, retry in 5 seconds, then 20, then 60. Failure on attempt four moves the event to the dead-letter queue.</p><p>Simulated statuses only. Reloading resets this public demo; the separate CLI can persist the same lab in PostgreSQL.</p></div>
+</main></body></html>
